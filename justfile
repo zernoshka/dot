@@ -1,20 +1,13 @@
 default:
     @just --list
 
-bootstrap:
+# Setup machine
+init:
     ./scripts/bootstrap.sh
 
 # Install packages
-packages:
+install:
     ./scripts/packages.sh
-
-macos:
-    ./scripts/macos.sh
-
-symlinks:
-    ./scripts/symlinks.sh
 
 cleanup:
     ./scripts/cleanup.sh
-
-setup: packages macos symlinks
