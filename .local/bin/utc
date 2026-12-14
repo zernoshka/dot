@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Returns time in UTC
+date -u +"%H:%M"

@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# tmux-open-repo-as-session - create a tmux session from a local git repository in ~/Repos
+set -euo pipefail
+set -x
+source ~/.profile
+
+root="$HOME/Repos"
+[ -d "$root" ] || exit 0
+
+# If not running in a TTY and inside tmux, re-run inside a popup
+if [ -n "${TMUX:-}" ] && [ ! -t 0 ]; then
+  tmux display-popup -E "$0"
+  exit 0
+fi
+
+declare -a candidates rels
+while IFS= read -r d; do
+  [ -d "$d/.git" ] || [ -f "$d/.git" ] || continue
+  candidates+=("$d")
+done < <(find "$root" -maxdepth 5 -type d 2>/dev/null)
+
+# add Obsidian vault explicitly
+brain="$HOME/Documents/Brain"
+if [ -d "$brain" ]; then
+  candidates+=("$brain")
+fi
+
+[ ${#candidates[@]} -gt 0 ] || exit 0
+
+declare -A map
+for abs in "${candidates[@]}"; do
+  rel="${abs#$root/}"
+  top="$(printf '%s' "$rel" | cut -d'/' -f1)"
+  second="$(printf '%s' "$rel" | cut -d'/' -f2-)"
+  if [ -n "$second" ]; then
+    display="${top}/${second%%/}"
+  else
+    display="$rel"
+  fi
+  if [ -n "${map[$display]:-}" ]; then
+    display="$rel"
+  fi
+  map["$display"]="$abs"
+  rels+=("$display")
+done
+
+mapfile -t rels < <(printf '%s\n' "${rels[@]}" | awk '!seen[$0]++')
+
+# present with fzf (no preview); cancel -> no-op
+sel="$(printf '%s\n' "${rels[@]}" | fzf --height=100% --layout=reverse --border --ansi)"
+if [ $? -ne 0 ] || [ -z "${sel:-}" ]; then
+  exit 0
+fi
+
+sel_abs="${map[$sel]:-}"
+[ -z "$sel_abs" ] && sel_abs="$root/$sel"
+
+topdir="$(printf '%s' "$sel" | cut -d'/' -f1)"
+repo="$(basename "$sel_abs")"
+
+case "$topdir" in
+  TriOnline|TriOnline*|invastglobal) prefix="work" ;;
+  zernoshka) prefix="zernoshka" ;;
+  obsidian|Brain) prefix="obsidian" ;;
+  *) prefix="$(printf '%s' "$topdir" | tr '[:upper:]' '[:lower:]')" ;;
+esac
+
+
+
+if [ "$repo" = "Brain" ]; then
+  session_name="vault-brain"
+else
+  session_name="${prefix}-${repo}"
+fi
+
+# echo "session_name=$session_name prefix=$prefix topdir=$topdir repo=$repo sel_abs=$sel_abs" >&2
+
+if tmux has-session -t "$session_name" 2>/dev/null; then
+  tmux switch-client -t "$session_name"
+else
+  tmux new-session -d -s "$session_name" -c "$sel_abs"
+  tmux switch-client -t "$session_name"
+fi

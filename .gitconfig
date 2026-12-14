@@ -1,0 +1,6 @@
+[user]
+	name = zernoshka
+	email = git@zern.dev
+	signingkey = /Users/zern/.ssh/id_ed25519.pub
+[commit]
+	gpgsign = true

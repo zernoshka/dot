@@ -1,0 +1,66 @@
+# Ignore everything by default
+*
+
+# Allow directory traversal
+!*/
+
+# Exclude repositories and sensitive directories
+/repos/
+/.ssh/
+/.aws/
+/.config/age/identity.txt
+/.gnupg/
+/.Trash/
+/.cache/
+/Documents/
+/Music/
+/Pictures/
+/Public/
+/Library/
+/Downloads/
+/Developer/
+/Desktop/
+/'Calibre Library'/
+/Applications/
+
+# Allow specific dotfiles
+!.gitignore
+!.zshrc
+!.zshenv
+!.gitconfig
+!.profile
+!.bashrc
+
+# Allow selected config directories
+!.config/
+.config/*
+!.config/bob/
+!.config/bob/**
+!.config/nvim/
+!.config/nvim/**
+!.config/alacritty/
+!.config/alacritty/**
+!.config/gh/
+!.config/gh/config.yml
+!.config/lazygit/
+!.config/lazygit/**
+!.config/tmux/
+!.config/tmux/**
+/.config/tmux/plugins/
+!.config/zed/
+!.config/zed/settings.json
+!.config/starship.toml
+!.config/btop/
+!.config/btop/**
+!.config/tz/
+!.config/tz/**
+
+# Allow justfile
+!justfile
+
+# Ignore everything in .local
+/.local/*
+
+# Allow bin and everything inside it
+!/.local/bin/
+!/.local/bin/**
