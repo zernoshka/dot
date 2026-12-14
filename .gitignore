@@ -40,6 +40,11 @@
 !.config/nvim/**
 !.config/alacritty/
 !.config/alacritty/**
+!.config/git/
+!.config/git/**
+# Ignore machine-specific configs, but keep the example
+.config/git/config.*
+!.config/git/config.example
 !.config/gh/
 !.config/gh/config.yml
 !.config/lazygit/

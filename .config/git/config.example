@@ -1,0 +1,8 @@
+# Example config
+# Copy to config.personal or config.org, then fill details
+[user]
+    name = ""
+    email = ""
+
+	# SSH commit signing key (public key)
+   	signingKey = ~/.ssh/key.pub
