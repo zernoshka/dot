@@ -6,6 +6,10 @@
 # ============================================================
 ENV["XDG_CONFIG_HOME"] = File.join(Dir.home, ".config")
 ENV["BOB_CONFIG"] ||= "#{Dir.home}/.config/bob/config.toml"
+# Linux: Homebrew Cask fonts
+if OS.linux?
+  ENV["HOMEBREW_CASK_OPTS"] = "--fontdir=#{File.join(Dir.home, ".local/share/fonts")}"
+end
 #
 # # Shell
 # brew "bash"
@@ -57,6 +61,14 @@ ENV["BOB_CONFIG"] ||= "#{Dir.home}/.config/bob/config.toml"
 # cargo "kestrel",
 #   source: "https://github.com/zernoshka/kestrel"
 #
+#
+## ============================================================
+# FONTS
+# ============================================================
+
+# cask "font-ioskeley-mono-term-nerd-font"
+# cask "font-jetbrains-mono-nerd-font"
+# cask "font-caskaydia-cove-nerd-font"
 # ============================================================
 # DARWIN
 # ============================================================
