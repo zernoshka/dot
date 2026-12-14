@@ -7,7 +7,7 @@ init:
 
 # Install packages
 install:
-    ./scripts/packages.sh
+    ./scripts/packages/install.sh
 
 cleanup:
     ./scripts/cleanup.sh

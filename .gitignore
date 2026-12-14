@@ -69,6 +69,10 @@
 !/scripts/
 !/scripts/**
 
+# Ignore local Brewfile
+Brewfile
+
+
 # Defensive: never track these even if explicitly added
 .ssh/id_*
 .ssh/*_rsa

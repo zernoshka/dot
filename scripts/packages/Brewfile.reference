@@ -1,0 +1,103 @@
+# ============================================================
+# BREWFILE (for reference)
+#
+# This file is a package catalogue, not an installable Brewfile.
+# Copy to Brewfile and uncomment the packages you want.
+# ============================================================
+#
+# # Shell
+# brew "bash"
+# brew "zsh"
+# brew "tmux"
+# brew "starship"
+#
+# # CLI utilities
+# brew "fzf"
+# brew "fd"
+# brew "bat"
+# brew "ripgrep"
+# brew "jq"
+# brew "eza"
+# 
+# # TUI Programs
+# brew "btop"
+# cargo "yazi-build"
+#
+# # Git
+# brew "gh"
+# brew "git-delta"
+# brew "jesseduffield/lazygit/lazygit"
+# 
+# # File Management
+# brew "sevenzip"
+# brew "zoxide"
+# brew "zola"
+#
+# # New version of Neovim
+# brew "neovim"
+# # Old version of Neovim
+# brew "bob"
+#
+# # Rust
+# cargo "cargo-generate"
+# cargo "cargo-update"
+# cargo "just"
+#
+# # Security
+# brew "rage"
+# 
+# cargo "dicephrase",
+#   source: "https://github.com/zernoshka/dicephrase"
+# 
+# cargo "kestrel",
+#   source: "https://github.com/zernoshka/kestrel"
+#
+# ============================================================
+# DARWIN
+# ============================================================
+#
+# cask "iina"
+# cask "spotify"
+# cask "zed"
+# cask "obsidian"
+# cask "scrivener"
+# cask "calibre"
+# cask "cryptomator"
+# cask "bitwarden"
+#
+# # Install mas
+# brew "mas"
+#
+# # Personal
+# mas "Uplock", id: 6469049274
+# mas "Things 3", id: 904280696
+# mas "Everlog", id: 1519935634
+#
+# # Utilities
+# mas "Amphetamine", id: 937984704
+# mas "LocalSend", id: 1661733229
+# mas "Parachute Backup", id: 6748614170
+# mas "Color Picker", id: 1545870783
+#
+# # Safari
+# mas "uBlock Origin Lite", id: 6745342698
+# mas "Dark Reader for Safari", id: 1438243180
+# mas "Hush", id: 1544743900
+# mas "SingleFile", id: 6444322545
+# mas "SocialFocus", id: 1661093205
+# mas "Baking Soda", id: 1601151613
+# mas "Vinegar", id: 1591303229
+# 
+# ============================================================
+# LINUX
+# ============================================================
+#
+# # Linux: Desktop
+# brew "xclip"
+
+# # Linux: Containers
+# brew "xsel"
+# 
+# flatpak "com.discordapp.Discord"
+# flatpak "com.spotify.Client"
+# flatpak "org.localsend.localsend_app"
