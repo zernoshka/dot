@@ -56,7 +56,7 @@
 !.config/tz/**
 
 # Allow justfile
-!justfile
+!/.justfile
 
 # Ignore everything in .local
 /.local/*
