@@ -64,3 +64,15 @@
 # Allow bin and everything inside it
 !/.local/bin/
 !/.local/bin/**
+
+# Defensive: never track these even if explicitly added
+.ssh/id_*
+.ssh/*_rsa
+.ssh/*_ed25519
+.ssh/known_hosts
+.netrc
+.aws/credentials
+.env
+.env.*
+*.pem
+*.key
