@@ -56,7 +56,7 @@
 !.config/tz/**
 
 # Allow justfile
-!/.justfile
+!/justfile
 
 # Ignore everything in .local
 /.local/*
@@ -64,6 +64,10 @@
 # Allow bin and everything inside it
 !/.local/bin/
 !/.local/bin/**
+
+# Allow everything in scripts
+!/scripts/
+!/scripts/**
 
 # Defensive: never track these even if explicitly added
 .ssh/id_*
