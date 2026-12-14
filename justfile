@@ -9,5 +9,9 @@ init:
 install:
     ./scripts/packages/install.sh
 
+# Install Alacritty
+install-alacritty:
+    ./scripts/packages/setup-alacritty.sh
+
 cleanup:
     ./scripts/cleanup.sh
