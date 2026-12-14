@@ -222,3 +222,5 @@
 [apply]
     # Remote trailing whitespaces
     whitespace = fix
+[clean]
+	requireForce = true
