@@ -4,6 +4,7 @@ default:
 bootstrap:
     ./scripts/bootstrap.sh
 
+# Install packages
 packages:
     ./scripts/packages.sh
 
