@@ -1,0 +1,48 @@
+# View largest disk usage
+alias largest='du -h 2> /dev/null | sort -hr | head -n20'
+
+# Opens a chooser that lets you inspect
+dci() {
+  local id
+  id=$(docker ps --filter "label=com.docker.compose.service" --format '{{.ID}}\t{{.Names}}\t{{.Label "com.docker.compose.service"}}' | \
+    fzf --no-multi --with-nth=3 --prompt='Service> ' --height=40% --reverse | cut -f1) || return
+
+  docker inspect "$id" | jq '.[0]'
+}
+
+# If there are tmux sessions, attach to them
+tm() {
+  if tmux ls &>/dev/null; then
+    tmux a
+  else
+    tmux
+  fi
+}
+
+aliases () {
+  # Finds and runs defined aliases and functions
+  local cmd=$({
+    grep '^alias ' $XDG_CONFIG_HOME/zsh/.zaliases 2>/dev/null | sed -E "s/^alias +([^=]+)=.*/\1/"
+    grep '^[a-zA-Z0-9_]\+ *() *{' $XDG_CONFIG_HOME/zsh/.zfunctions 2>/dev/null | sed -E 's/^([a-zA-Z0-9_]+).*/\1/'
+  } | sort | fzf)
+
+  [[ -n "$cmd" ]] && print -z "$cmd"  # put in command buffer
+}
+
+# Open man page in a browser
+alias manb="PAGER=\"col -b  | open -a /Applications/Safari.app -f\" man"
+
+age-encrypt() {
+  [[ -f "$1" ]] || { echo "File not found: $1" >&2; return 1; }
+  [[ ! -e "$1.age" ]] || { echo "Already exists: $1.age" >&2; return 1; }
+  : "${AGE_PUBLIC_KEY:?AGE_PUBLIC_KEY is not set}"
+  rage -r "$AGE_PUBLIC_KEY" -o "$1.age" "$1"
+}
+
+age-decrypt() {
+  [[ -f "$1" ]] || { echo "File not found: $1" >&2; return 1; }
+  [[ "$1" == *.age ]] || { echo "Expected .age file" >&2; return 1; }
+  local output="${1%.age}"
+  [[ ! -e "$output" ]] || { echo "Already exists: $output" >&2; return 1; }
+  rage -d -i ~/.config/age/identity.txt -o "$output" "$1"
+}

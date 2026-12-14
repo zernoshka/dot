@@ -8,3 +8,12 @@
 
 [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/bash/starship.bash" ]] &&
     source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/starship.bash"
+
+# Shared functions
+[[ -r "$HOME/.config/shell/functions.sh" ]] &&
+    source "$HOME/.config/shell/funtions.sh"
+
+# Shared aliases
+[[ -r "$HOME/.config/shell/aliases.sh" ]] &&
+    source "$HOME/.config/shell/aliases.sh"
+
