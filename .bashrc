@@ -17,3 +17,5 @@
 [[ -r "$HOME/.config/shell/aliases.sh" ]] &&
     source "$HOME/.config/shell/aliases.sh"
 
+# User can prepend a space before a command to censor it from history
+HISTCONTROL=ignoreboth:erasedups

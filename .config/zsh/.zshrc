@@ -24,6 +24,46 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt HIST_REDUCE_BLANKS
 
+# Filter commands from history
+_zsh_history_filter() {
+    local line="${1%%$'\n'}"
+
+    local -a patterns=(
+        '^(yt-dlp|yd-dlp)( |$)'
+        '^(bw|pass|dicephrase)( |$)'
+        '^(op|secret-tool) (read|item get)( |$)'
+        '^(aws|gcloud|az) configure( |$)'
+        '^(aws|gcloud|az) .*password'
+        '^(security find-generic-password)'
+        '^(export|unset) .*(_TOKEN|_KEY|_SECRET|_PASSWORD|_CREDENTIALS)='
+        '^gh auth (login|refresh|setup-git)'
+        '^gh secret (set|delete)'
+        '^gh variable set'
+        '^aws configure'
+        '^aws .*--password'
+        '^aws .*--secret-access-key'
+        '^aws .*--session-token'
+        '^aws .*--client-secret'
+        '^aws .*put-parameter.*--value'
+        '^aws .*put-secret-value'
+        '^ssh-keygen.*-N'
+        '^sshpass '
+        '^curl .*Authorization:'
+        '^curl .*--user'
+        '^curl .*--header.*[Tt]oken'
+        '^(mysql|psql|mongosh).*password'
+        '^(export|env) .*DATABASE_URL='
+    )
+
+    for pattern in "${patterns[@]}"; do
+        [[ "$line" =~ $pattern ]] && return 1
+    done
+
+    return 0
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook zshaddhistory _zsh_history_filter
 
 [ -f $XDG_CONFIG_HOME/shell/aliases.sh ] && . $XDG_CONFIG_HOME/shell/aliases.sh
 [ -f $XDG_CONFIG_HOME/shell/functions.sh ] && . $XDG_CONFIG_HOME/shell/functions.sh
