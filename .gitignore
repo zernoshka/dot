@@ -78,6 +78,22 @@
 Brewfile
 
 
+# ZSH
+!.config/zsh/
+!.config/zsh/**
+.zcompdump*
+.zcompcache
+.history
+.history.*
+.zsh_sessions/
+.zsh_history
+*.zwc
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
 # Defensive: never track these even if explicitly added
 .ssh/id_*
 .ssh/*_rsa

@@ -1,5 +1,17 @@
 # ~/.profile is a shell-agnostic environment variables file that can be sourced by any shell
 
+# Homebrew
+if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+elif command -v brew >/dev/null 2>&1; then
+    eval "$(brew shellenv)"
+fi
+export HOMEBREW_NO_ANALYTICS=1
+
 # Make sure XDG Base Directory is defined
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
@@ -12,6 +24,11 @@ export GIT_EDITOR="${GIT_EDITOR:-$VISUAL}"
 
 export LANG="${LANG:-en_AU.UTF-8}"
 export COLORTERM="${COLORTERM:-truecolor}"
+
+# Pagers
+export LESS="${LESS:--FRX}"
+mkdir -p "$XDG_STATE_HOME/less" && export LESSHISTFILE="${XDG_STATE_HOME}/less/history"
+export MANPAGER="${MANPAGER:-less}"
 
 # Makes GTK apps dark-mode by default
 export GTK_THEME="${GTK_THEME:-Adwaita:dark}"
@@ -35,36 +52,38 @@ export NPM_CONFIG_USERCONFIG="${XDG_CONFIG_HOME}/npm/npmrc"
 # PATH
 # Helpers to deduplicate PATH entries, especially if ~/.profile is sourced multiple times.
 path_append() {
-  case ":$PATH:" in
-    *":$1:"*) ;;
-    *) PATH="$PATH:$1" ;;
-  esac
+    [ -n "$1" ] || return
+
+    case ":${PATH:-}:" in
+        *":$1:"*) ;;
+        *)
+            PATH="${PATH:+$PATH:}$1"
+            ;;
+    esac
 }
 
 # User binaries
 path_append "$HOME/.local/bin"
 path_append "$HOME/bin"
 path_append "$CARGO_HOME/bin"
-path_append "$HOME/.bun"
-path_append "$HOME/.atuin/bin"
+# path_append "$HOME/.bun"
+# path_append "$HOME/.atuin/bin"
+# path_append "$GOPATH/bin"
+# path_append "$XDG_DATA_HOME/npm/bin"
 path_append "$XDG_CONFIG_HOME/git/bin"
-path_append "$XDG_DATA_HOME/uv/tools"
-path_append "$GOPATH/bin"
-path_append "$XDG_DATA_HOME/npm/bin"
+# path_append "$XDG_DATA_HOME/uv/tools"
 path_append "$XDG_DATA_HOME/bob/nvim-bin"
 
 # System binaries
-path_append "/usr/local/go/bin"
 path_append "/snap/bin"
-path_append "/usr/bin"
-path_append "/usr/local/bin"
-path_append "/bin"
-path_append "/usr/sbin"
-path_append "/sbin"
 
-# Cargo environment
-if [ -f "$CARGO_HOME/env" ]; then
-  . "$CARGO_HOME/env"
+# Homebrew formula binaries
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+    path_append "$HOMEBREW_PREFIX/opt/rustup/bin"
+    # path_append "$HOMEBREW_PREFIX/opt/clamav/bin"
+    # path_append "$HOMEBREW_PREFIX/opt/omnisharp/bin"
+    # path_append "$HOMEBREW_PREFIX/opt/postgresql@17/bin"
+    # path_append "$HOMEBREW_PREFIX/opt/mysql-client/bin"
 fi
 
 export PATH
