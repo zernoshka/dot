@@ -60,6 +60,8 @@
 !.config/btop/**
 !.config/tz/
 !.config/tz/**
+!/.config/homebrew/
+!Brewfile.example
 
 # Allow justfile
 !/justfile

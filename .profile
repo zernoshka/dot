@@ -1,5 +1,11 @@
 # ~/.profile is a shell-agnostic environment variables file that can be sourced by any shell
 
+# Make sure XDG Base Directory is defined
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
 # Homebrew
 if [ -x /opt/homebrew/bin/brew ]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -10,13 +16,8 @@ elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
 elif command -v brew >/dev/null 2>&1; then
     eval "$(brew shellenv)"
 fi
+export HOMEBREW_BUNDLE_FILE="${XDG_CONFIG_HOME}/homebrew/Brewfile"
 export HOMEBREW_NO_ANALYTICS=1
-
-# Make sure XDG Base Directory is defined
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
-export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 export VISUAL="${VISUAL:-nvim}"
 export EDITOR="${EDITOR:-$VISUAL}"
