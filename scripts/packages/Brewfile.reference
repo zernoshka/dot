@@ -4,11 +4,13 @@
 # This file is a package catalogue, not an installable Brewfile.
 # Copy to Brewfile and uncomment the packages you want.
 # ============================================================
+ENV["XDG_CONFIG_HOME"] = File.join(Dir.home, ".config")
+ENV["BOB_CONFIG"] ||= "#{Dir.home}/.config/bob/config.toml"
 #
 # # Shell
 # brew "bash"
 # brew "zsh"
-# brew "tmux"
+# brew "tmux", postinstall: "#{Dir.home}/packages/setup-tmux.sh"
 # brew "starship"
 #
 # # CLI utilities
@@ -26,7 +28,7 @@
 # # Git
 # brew "gh"
 # brew "git-delta"
-# brew "jesseduffield/lazygit/lazygit"
+# brew "jesseduffield/lazygit/lazygit", trusted: true
 # 
 # # File Management
 # brew "sevenzip"
@@ -34,10 +36,13 @@
 # brew "zola"
 #
 # # New version of Neovim
-# brew "neovim"
-# # Old version of Neovim
-# brew "bob"
+# brew "neovim", conflicts_with: ["bob"]
 #
+# Version manager for Neovim
+# brew "bob",
+#   conflicts_with: ["neovim"],
+#   postinstall: "BOB_CONFIG='#{ENV["BOB_CONFIG"]}' bob use 0.11.6"
+# 
 # # Rust
 # cargo "cargo-generate"
 # cargo "cargo-update"
@@ -55,7 +60,7 @@
 # ============================================================
 # DARWIN
 # ============================================================
-#
+if OS.mac?
 # cask "iina"
 # cask "spotify"
 # cask "zed"
@@ -66,7 +71,7 @@
 # cask "bitwarden"
 #
 # # Install mas
-# brew "mas"
+# brew "mas" if OS.mac?
 #
 # # Personal
 # mas "Uplock", id: 6469049274
@@ -87,17 +92,17 @@
 # mas "SocialFocus", id: 1661093205
 # mas "Baking Soda", id: 1601151613
 # mas "Vinegar", id: 1591303229
-# 
+end
 # ============================================================
 # LINUX
 # ============================================================
-#
-# # Linux: Desktop
-# brew "xclip"
-
-# # Linux: Containers
+if OS.linux?
+# # Linux: desktop
+# brew "xclip", conflicts_with: ["xsel"]
+# # Linux: containers and servers
 # brew "xsel"
 # 
 # flatpak "com.discordapp.Discord"
 # flatpak "com.spotify.Client"
 # flatpak "org.localsend.localsend_app"
+end

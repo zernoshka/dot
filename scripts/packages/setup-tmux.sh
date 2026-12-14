@@ -3,9 +3,6 @@ set -euo pipefail
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-# Will install tmux if it isn't already
-brew install tmux
-
 TPM_DIR="$XDG_CONFIG_HOME/tmux/plugins/tpm"
 if [[ ! -d "$TPM_DIR" ]]; then
   mkdir -p "$(dirname "$TPM_DIR")"
