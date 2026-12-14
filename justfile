@@ -13,5 +13,9 @@ install:
 install-alacritty:
     ./scripts/packages/setup-alacritty.sh
 
+[group('generate')]
+starship:
+    ./scripts/generate/generate-starship.sh
+
 cleanup:
     ./scripts/cleanup.sh

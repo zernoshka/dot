@@ -26,10 +26,11 @@
 # Allow specific dotfiles
 !.gitignore
 !.zshrc
-!.zshenv
+!/.zshenv
 !.gitconfig
-!.profile
-!.bashrc
+!/.profile
+!/.bash_profile
+!/.bashrc
 
 # Allow selected config directories
 !.config/
@@ -93,6 +94,10 @@ Brewfile
 *.swo
 *~
 .DS_Store
+
+# Generated shell integrations
+.config/bash/starship.bash
+.config/zsh/starship.zsh
 
 # Defensive: never track these even if explicitly added
 .ssh/id_*

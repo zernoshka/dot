@@ -5,3 +5,6 @@
 
 # Interactive configuration
 [[ $- == *i* ]] || return
+
+[[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/bash/starship.bash" ]] &&
+    source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/starship.bash"
