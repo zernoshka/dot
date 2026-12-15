@@ -68,6 +68,7 @@ path_append() {
 }
 
 # User binaries
+path_append "$HOME/scripts"
 path_append "$HOME/.local/bin"
 path_append "$HOME/bin"
 path_append "$CARGO_HOME/bin"
