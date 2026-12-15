@@ -1,5 +1,8 @@
-[allowlist]
-description = "Ignore secret-scanning workflow signatures"
+[extend]
+useDefault = true
+
+[[allowlist]]
+description = "Exclude secret-scanning workflow signatures"
 paths = [
-  '''\.github/workflows/secret-scanning\.yml$'''
+  '''^\.github/workflows/secrets\.yml$'''
 ]
