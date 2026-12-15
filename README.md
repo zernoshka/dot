@@ -1,8 +1,30 @@
 # dotfiles
 
-Personal configuration files for Bash, Zsh, and various CLI tools.
+Personal configuration for Bash, Zsh, and CLI tools.
 
-- Degrade gracefully in environments where some tools cannot be installed.
+## Goals
+
+- **Portability**: Consistent environments across macOS and Linux.
+- **Minimal assumptions**: Avoid platform-specific dependencies.
+- **Simplicity**: Prefer native features and lightweight tools.
+- **Graceful degradation**: Work without optional dependencies.
+- **Reproducibility**: Keep setup simple and repeatable.
+- **Maintainability**: Keep configurations modular and customisable.
+
+## Why `$HOME`?
+
+The repository lives directly in `$HOME`, mirroring the filesystem. This allows configurations to be version-controlled in place without symlinks or dotfile managers, simplifying setup and maintenance.
+
+## Tooling
+
+Prefer modern CLI tools for meaningful gains in speed and ergonomics, with native fallbacks to keep the environment usable on minimal systems.
+
+| Tool | Purpose | Rationale |
+|---|---|---|
+| [Starship](https://starship.rs/) | Shell prompt | Fast, minimal, and cross-shell. Falls back to the standard shell prompt. |
+| [fzf](https://github.com/junegunn/fzf) | Fuzzy finding and history search | Improves command-line navigation without replacing native shell history. Falls back to built-in history bindings. |
+| [just](https://just.systems/) | Command runner | Provides a simple, cross-platform way to organise and run common maintenance and setup tasks. The underlying Bash scripts remain available to run without just. |
+
 
 ## Installation
 
@@ -20,7 +42,7 @@ Configuration follows the XDG Base Directory specification where practical.
 - `~/.config/bash/` — Bash configuration.
 - `~/.config/zsh/` — Zsh configuration.
 - `~/.config/shell/` — Shared shell aliases and functions.
-- `~/.config/Homebrew/` — Homebrew package catalogues.
+- `~/.config/homebrew/` — Homebrew package catalogues.
 - `~/scripts/` — Maintenance and utility scripts.
 
 ## Packages
@@ -33,7 +55,7 @@ A reference catalogue is provided. Run the installation script to create and cus
 ~/scripts/install.sh
 ```
 
-Because it is not available on Homebrew, a script can setup Alacritty, the terminal emulator:
+Because it is not available on Homebrew, Alacritty can be configured using a setup script:
 
 ```bash
 ~/scripts/setup-alacritty.sh
