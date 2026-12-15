@@ -1,7 +1,7 @@
 [extend]
 useDefault = true
 
-[[allowlist]]
+[allowlist]
 description = "Exclude secret-scanning workflow signatures"
 paths = [
   '''^\.github/workflows/secrets\.yml$'''
