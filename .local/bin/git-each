@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Usage: git-each <command> [directory]
+# Runs Git operations across multiple repositories.
+set -euo pipefail
+
+depth=${MAX_DEPTH:-7}
+threads=${THREADS:-8}
+parallel_jobs=${JOBS:-4}
+base_path=${GIT_WORKSPACE:-${CODE_DIR:-$PWD}}
+
+scan_repos() {
+    local root=${1:-.}
+
+    if ! root=$(cd "$root" 2>/dev/null && pwd -P); then
+        printf 'git-each: invalid directory: %s\n' "$root" >&2
+        return 1
+    fi
+
+    if command -v fd >/dev/null 2>&1; then
+        fd --hidden --no-ignore -t d --prune \
+            --threads "$threads" --max-depth "$depth" '^\.git$' "$root"
+    else
+        find "$root" -maxdepth "$depth" -type d -name .git -prune -print
+    fi | sed 's|/\.git/*$||'
+}
+
+pull() {
+    local repo="$1" branch output
+    branch=$(git -C "$repo" branch --show-current)
+    branch=${branch:-detached HEAD}
+
+    if ! output=$(git -C "$repo" fetch --all --prune 2>&1 &&
+                  git -C "$repo" pull --ff-only 2>&1); then
+        printf '\n✗ %s (%s)\n%s\n' "$repo" "$branch" "$output" >&2
+        return 1
+    fi
+
+    printf '✓ %-35s [%s]\n' "${repo##*/}" "$branch"
+}
+
+fetch() {
+    local repo="$1"
+    git -C "$repo" fetch --all --prune
+    printf '✓ %s\n' "${repo##*/}"
+}
+
+status() {
+    local repo="$1" branch changes
+    branch=$(git -C "$repo" branch --show-current)
+    branch=${branch:-detached HEAD}
+    changes=$(git -C "$repo" status --porcelain)
+
+    if [[ -n "$changes" ]]; then
+        printf '✗ %-35s [%s] DIRTY\n' "${repo##*/}" "$branch"
+        printf '%s\n' "$changes" | sed 's/^/    /'
+    else
+        printf '✓ %-35s [%s] clean\n' "${repo##*/}" "$branch"
+    fi
+}
+
+dirty() {
+    local repo="$1" changes
+    changes=$(git -C "$repo" status --porcelain)
+
+    [[ -n "$changes" ]] || return 0
+    printf '✗ %s\n%s\n' "${repo##*/}" "$changes"
+}
+
+clean() {
+    local repo="$1"
+    [[ -z $(git -C "$repo" status --porcelain) ]] &&
+        printf '✓ %s\n' "${repo##*/}"
+}
+
+branch() {
+    local repo="$1"
+    printf '%-35s %s\n' "${repo##*/}" \
+        "$(git -C "$repo" branch --show-current)"
+}
+
+log() {
+    local repo="$1"
+    printf '%-35s ' "${repo##*/}"
+    git -C "$repo" log -1 --format='%h %s'
+}
+
+command=${1:-}
+[[ -n "$command" ]] || {
+    echo "Usage: git-each <pull|fetch|status|dirty|clean|branch|log> [directory]"
+    exit 1
+}
+shift
+
+case "$command" in
+    pull|fetch|status|dirty|clean|branch|log)
+        operation=$command
+        ;;
+    *)
+        printf 'git-each: unknown command: %s\n' "$command" >&2
+        exit 1
+        ;;
+esac
+
+export -f pull fetch status dirty clean branch log
+
+if ! scan_repos "${1:-$base_path}" |
+    xargs -r -P "$parallel_jobs" -I {} bash -c "$operation \"\$@\"" _ {}; then
+    echo "Some repositories failed." >&2
+    exit 1
+fi

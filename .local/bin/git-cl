@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-destination="${1:-${DEV_DIRECTORY:-}}"
+destination=${1:-$GIT_WORKSPACE}
 if (( $# > 0 )); then
     shift
 fi
 
 [[ -n "$destination" ]] || {
-    echo "Error: provide a destination path or set DEV_DIRECTORY" >&2
+    echo "Error: provide a destination path or set CODE_DIR" >&2
     exit 1
 }
 
