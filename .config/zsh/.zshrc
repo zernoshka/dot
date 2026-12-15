@@ -2,13 +2,6 @@
 #
 # .zshrc is executed for interactive shells
 
-# Restore sane terminal settings
-# Fixes issue where new lines were indented
-# use stty sane if problem persists
-if [[ -t 0 ]]; then
-    stty sane && stty onlcr
-fi
-
 # History
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 HISTSIZE=10000
@@ -127,15 +120,31 @@ fi;
 
 # use fzf to search history on ^R or up arrow
 # gracefull fallback to default if not available
+# History search: Ctrl+R and Up arrow
 if (( $+commands[fzf] )); then
-    source <(fzf --zsh)
-    bindkey '^R' fzf-history-widget
-    bindkey '^[[A' fzf-history-widget
-    bindkey '^[OA' fzf-history-widget
+    source <(fzf --zsh --history-size 10000)
+
+    bindkey -M emacs '^K' fzf-history-widget
+    bindkey -M viins '^K' fzf-history-widget
+    bindkey -M vicmd '^K' fzf-history-widget
+
+    bindkey -M emacs '^[[A' fzf-history-widget
+    bindkey -M emacs '^[OA' fzf-history-widget
+    bindkey -M viins '^[[A' fzf-history-widget
+    bindkey -M viins '^[OA' fzf-history-widget
+    bindkey -M vicmd '^[[A' fzf-history-widget
+    bindkey -M vicmd '^[OA' fzf-history-widget
 else
-    bindkey '^R' history-incremental-search-backward
-    bindkey '^[[A' up-line-or-history
-    bindkey '^[OA' up-line-or-history
+    bindkey -M emacs '^K' history-incremental-search-backward
+    bindkey -M viins '^K' history-incremental-search-backward
+    bindkey -M vicmd '^K' history-incremental-search-backward
+
+    bindkey -M emacs '^[[A' up-line-or-history
+    bindkey -M emacs '^[OA' up-line-or-history
+    bindkey -M viins '^[[A' up-line-or-history
+    bindkey -M viins '^[OA' up-line-or-history
+    bindkey -M vicmd '^[[A' up-line-or-history
+    bindkey -M vicmd '^[OA' up-line-or-history
 fi
 # zsh-autosuggestions
 ZSH_AUTOSUGGEST_STRATEGY=(history)
