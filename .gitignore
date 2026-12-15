@@ -23,6 +23,8 @@
 /'Calibre Library'/
 /Applications/
 
+!README.md
+
 # Allow specific dotfiles
 !.gitignore
 !.zshrc

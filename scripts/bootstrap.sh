@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Make our other scripts user executable
+find "$HOME/scripts" -maxdepth 1 -type f ! -perm -u+x -exec chmod u+x {} +
+
 case "$(uname -s)" in
     Darwin)
         scripts=(bootstrap/darwin-*.sh bootstrap/shared.sh)
