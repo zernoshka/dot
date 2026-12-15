@@ -14,7 +14,7 @@ end
 # # Shell
 # brew "bash"
 # brew "zsh"
-# brew "tmux", postinstall: "#{Dir.home}/packages/setup-tmux.sh"
+# brew "tmux", postinstall: "#{Dir.home}/install/setup-tmux.sh"
 # brew "starship"
 #
 # # CLI utilities
@@ -24,7 +24,7 @@ end
 # brew "ripgrep"
 # brew "jq"
 # brew "eza"
-# 
+#
 # # TUI Programs
 # brew "btop"
 # cargo "yazi-build"
@@ -33,7 +33,7 @@ end
 # brew "gh"
 # brew "git-delta"
 # brew "jesseduffield/lazygit/lazygit", trusted: true
-# 
+#
 # # File Management
 # brew "sevenzip"
 # brew "zoxide"
@@ -46,7 +46,7 @@ end
 # brew "bob",
 #   conflicts_with: ["neovim"],
 #   postinstall: "BOB_CONFIG='#{ENV["BOB_CONFIG"]}' bob use 0.11.6"
-# 
+#
 # # Rust
 # cargo "cargo-generate"
 # cargo "cargo-update"
@@ -54,10 +54,10 @@ end
 #
 # # Security
 # brew "rage"
-# 
+#
 # cargo "dicephrase",
 #   source: "https://github.com/zernoshka/dicephrase"
-# 
+#
 # cargo "kestrel",
 #   source: "https://github.com/zernoshka/kestrel"
 #
@@ -113,7 +113,7 @@ if OS.linux?
 # brew "xclip", conflicts_with: ["xsel"]
 # # Linux: containers and servers
 # brew "xsel"
-# 
+#
 # flatpak "com.discordapp.Discord"
 # flatpak "com.spotify.Client"
 # flatpak "org.localsend.localsend_app"

@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
 # creates a Brewfile from reference and optionally installs packages
 set -euo pipefail
-
-DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-
-example="$DIR/Brewfile.example"
 brewfile="${HOMEBREW_BUNDLE_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/homebrew/Brewfile}"
-
+example="${brewfile}.example"
 mkdir -p "$(dirname "$brewfile")"
 
 if [[ ! -f "$brewfile" ]]; then
