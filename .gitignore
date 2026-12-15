@@ -4,6 +4,10 @@
 # Allow directory traversal
 !*/
 
+# Allow .github/workflows/
+!/.github/workflows/
+!/.github/workflows/**
+
 # Exclude repositories and sensitive directories
 /repos/
 /.ssh/
