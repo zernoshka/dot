@@ -19,7 +19,6 @@ debug:
     @echo {{home}}
     @echo {{conf}}
 
-
 # You cannot use functions in mod declarations, unfortunately
 mod system '.config/just/system.just'
 mod dotfiles '.config/just/dotfiles.just'
