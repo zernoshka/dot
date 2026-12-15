@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+destination="${1:-${DEV_DIRECTORY:-}}"
+if (( $# > 0 )); then
+    shift
+fi
+
+[[ -n "$destination" ]] || {
+    echo "Error: provide a destination path or set DEV_DIRECTORY" >&2
+    exit 1
+}
+
+command -v fzf >/dev/null || {
+    echo "fzf is required (brew install fzf)" >&2
+    exit 1
+}
+
+command -v gh >/dev/null || {
+    echo "GitHub CLI is required (brew install gh)" >&2
+    exit 1
+}
+
+if [[ ! -d "$destination" ]]; then
+    mkdir -p "$destination"
+fi
+
+destination="$(cd "$destination" && pwd -P)"
+
+username="$(gh api user --jq .login)"
+
+repos="$(gh repo list --limit 1000 \
+    --json nameWithOwner \
+    --template '{{range .}}{{.nameWithOwner}}{{"\n"}}{{end}}' | sort)"
+
+[[ -n "$repos" ]] || {
+    echo "No repositories found" >&2
+    exit 1
+}
+
+selected=()
+
+if (( $# == 0 )); then
+    repo="$(printf '%s\n' "$repos" | fzf \
+        --prompt="Clone > " --height=40% --reverse --border)" || exit 0
+    [[ -n "$repo" ]] && selected+=("$repo")
+else
+    for term in "$@"; do
+        matches="$(printf '%s\n' "$repos" | fzf --filter="$term")"
+        count="$(printf '%s\n' "$matches" | grep -c . || true)"
+
+        case "$count" in
+            0)
+                echo "No matches for: $term" >&2
+                continue
+                ;;
+            1)
+                selected+=("$matches")
+                ;;
+            *)
+                repo="$(printf '%s\n' "$matches" | fzf \
+                    --prompt="Clone ($term) > " \
+                    --height=40% --reverse --border)" || continue
+                [[ -n "$repo" ]] && selected+=("$repo")
+                ;;
+        esac
+    done
+fi
+
+for repo in "${selected[@]}"; do
+    owner="${repo%%/*}"
+    name="${repo#*/}"
+
+    if [[ "$owner" == "$username" ]]; then
+        target="$destination/$name"
+    else
+        target="$destination/$owner/$name"
+    fi
+
+    if [[ -e "$target" ]]; then
+        echo "Already exists: $target"
+        continue
+    fi
+
+    mkdir -p "$(dirname "$target")"
+    gh repo clone "$repo" "$target"
+    echo "Cloned $repo → $target"
+done

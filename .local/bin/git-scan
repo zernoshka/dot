@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ ${1:-} =~ ^(-h|--help)$ ]] && { echo "Usage: ${0##*/} [directory]"; echo "Recursively finds Git repositories."; exit 0; }
+
+root=${1:-.}
+depth=${MAX_DEPTH:-7}
+threads=${THREADS:-8}
+
+if ! root=$(cd "$root" 2>/dev/null && pwd -P); then
+    printf 'gitscan: invalid directory: %s\n' "${1:-.}" >&2
+    exit 1
+fi
+
+if command -v fd >/dev/null 2>&1; then
+    fd --hidden --no-ignore -t d --prune --threads "$threads" --max-depth "$depth" '^\.git$' "$root"
+else
+    find "$root" -maxdepth "$depth" -type d -name .git -prune -print
+fi | sed 's|/\.git$||'
