@@ -8,6 +8,9 @@
 [includeIf "hasconfig:remote.*.url:https://github.com/zernoshka/**"]
     path = ~/.config/git/config.personal
 
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/zernoshka/**"]
+    path = ~/.config/git/config.personal
+
 [core]
     editor = "nvim"
     pager = delta
