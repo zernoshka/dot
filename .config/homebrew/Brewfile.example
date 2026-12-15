@@ -50,7 +50,7 @@ end
 # # Rust
 # cargo "cargo-generate"
 # cargo "cargo-update"
-# cargo "just"
+# cargo "argc"
 #
 # # Security
 # brew "rage"

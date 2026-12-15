@@ -1,5 +1,23 @@
 #!/usr/bin/env bash
+#
+# @category Development
+# @help Bootstrap a new machine or development environment.
+# @usage bootstrap <machine> [options]
+# @arg machine  Target machine name.
+# @option --force  Skip confirmation prompts.
+# @example bootstrap macbook
+# @example bootstrap macbook --force
+#
 set -euo pipefail
+
+# @help Mark all scripts and binaries as executable.
+# @usage
+# @example
+ux() {
+    find "$HOME/scripts" -maxdepth 7 -type f -name '*.sh' ! -perm -u+x -exec chmod u+x {} +
+    find "$HOME/.local/bin" -maxdepth 1 -type f ! -perm -u+x -exec chmod u+x {} +
+}
+
 
 # Make our other scripts user executable
 find "$HOME/scripts" -maxdepth 1 -type f ! -perm -u+x -exec chmod u+x {} +
