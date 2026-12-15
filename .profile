@@ -1,5 +1,7 @@
 # ~/.profile is a shell-agnostic environment variables file that can be sourced by any shell
 
+export OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+
 # Make sure XDG Base Directory is defined
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
