@@ -1,2 +1,1 @@
-downloads_location = "$XDG_DATA_HOME/bob"
-installation_location = "$XDG_DATA_HOME/bob/nvim-bin"
+/Users/zern/Code/gh/zernoshka/dotfiles/bob/config/config.toml

@@ -1,14 +1,1 @@
-# macOS
-if [[ "$(uname)" == "Darwin" ]]; then
-    hash -d icloud="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
-    hash -d obsidian="$HOME/Library/Mobile Documents/iCloud~md~obsidian"
-fi
-
-# Personal directories
-hash -d vault="$HOME/Documents/Brain"
-hash -d dev="$HOME/Code/gh/zernoshka"
-hash -d notes=~dev/notes
-hash -d blog=~dev/blog
-
-# Applications
-alias notes='cd ~vault && nvim .'
+/Users/zern/Code/gh/zernoshka/dotfiles/zsh/config/.zaliases
